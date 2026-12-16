@@ -26,7 +26,10 @@
     })();
   </script>
 
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚛️</text></svg>">
+  <!-- Favicon: monogram "D" tile, swapped to match the active theme -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" id="faviconPng">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" id="faviconSvg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- al-folio typography: Roboto + Roboto Slab -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -843,16 +846,19 @@
 
         <div class="bio">
           <p>
-            I'm Phyo Min Khant (Danny), a graduate student pursuing an M.S. in Artificial Intelligence and Computer Engineering at <a href="https://www.cmkl.ac.th" target="_blank" rel="noopener noreferrer">CMKL University</a>, expected to graduate in 2027. My research focuses on AI-driven optimization of applications and databases, with broader interests in trustworthy AI and neuro-formal verification—all toward making AI reliable and efficient.
+            I'm Phyo Min Khant (Danny), a master's student in Artificial Intelligence and Computer Engineering at <a href="https://www.cmkl.ac.th" target="_blank" rel="noopener noreferrer">CMKL University</a>, graduating in 2027.
           </p>
           <p>
-            I'm always open to collaborating on problems at the intersection of AI, databases, and dependable computing systems.
+            I am currently working under the supervision of <a href="https://supawit.chockchowwat.com/" target="_blank" rel="noopener noreferrer">Prof. Supawit Chockchowwat</a> on AI-driven optimization of applications and databases. Beyond that, I'm interested in data systems, trustworthy AI, and neuro-formal verification.
+          </p>
+          <p>
+            I'm always open to collaborating on problems where AI, databases, and dependable computing systems meet.
           </p>
           <ul class="keywords" aria-label="Research interests">
             <li class="keyword">Trustworthy AI</li>
             <li class="keyword">AI-Driven Optimization</li>
             <li class="keyword">Neuro-Formal Verification</li>
-            <li class="keyword">Database Optimization</li>
+            <li class="keyword">Data Systems</li>
           </ul>
         </div>
       </div>
@@ -1100,6 +1106,8 @@
       var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
       var year = document.getElementById('year');
       var printCv = document.getElementById('printCv');
+      var faviconSvg = document.getElementById('faviconSvg');
+      var faviconPng = document.getElementById('faviconPng');
 
       if (year) {
         year.textContent = new Date().getFullYear();
@@ -1120,6 +1128,13 @@
         icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
         toggle.setAttribute('aria-label', label);
         toggle.setAttribute('title', label);
+
+        if (faviconSvg) {
+          faviconSvg.setAttribute('href', dark ? 'assets/favicon-dark.svg' : 'assets/favicon.svg');
+        }
+        if (faviconPng) {
+          faviconPng.setAttribute('href', dark ? 'assets/favicon-dark-32.png' : 'assets/favicon-32.png');
+        }
       }
 
       setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
